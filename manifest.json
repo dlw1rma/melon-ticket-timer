@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "티켓 매크로 (멜론 + 티켓링크 + NOL)",
+  "version": "3.13.2",
+  "description": "멜론티켓 + 티켓링크 + NOL 티켓 예매 진입 자동화. 타이머, 서버 시계 보정, 준비 점검, 날짜/회차·구역/좌석 선택(멜론·티켓링크), 게이트 자동 호출과 예매창 도움(NOL).",
+  "permissions": [
+    "alarms",
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "offscreen",
+    "nativeMessaging",
+    "contentSettings"
+  ],
+  "host_permissions": [
+    "https://ticket.melon.com/*",
+    "https://tkglobal.melon.com/*",
+    "https://www.ticketlink.co.kr/*",
+    "https://m.ticketlink.co.kr/*",
+    "https://api.anthropic.com/*",
+    "https://ticket-macro.tpgks2020.workers.dev/*",
+    "https://nol.yanolja.com/*",
+    "https://tickets.interpark.com/*",
+    "https://poticket.interpark.com/*",
+    "https://tickets-edge.interpark.com/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ticket.melon.com/*",
+        "https://tkglobal.melon.com/*"
+      ],
+      "js": [
+        "src/robust-dom.js",
+        "src/member-gate.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ticketlink.co.kr/*",
+        "https://m.ticketlink.co.kr/*"
+      ],
+      "js": [
+        "src/robust-dom.js",
+        "src/member-gate.js",
+        "src/ticketlink-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://nol.yanolja.com/ticket/*",
+        "https://tickets.interpark.com/*",
+        "https://poticket.interpark.com/*"
+      ],
+      "js": [
+        "src/robust-dom.js",
+        "src/member-gate.js",
+        "src/nol-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/tesseract/tesseract.min.js",
+        "lib/tesseract/worker.min.js",
+        "lib/tesseract/worker-wrapper.js",
+        "lib/tesseract/tesseract-core-simd-lstm.wasm.js",
+        "lib/tesseract/tesseract-core-simd-lstm.wasm",
+        "lib/tesseract/eng.traineddata"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Claude
+.claude/
+
+# Analysis files (large reference HTMLs)
+분석/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Env
+.env
+.env.local
+
+# 업데이트 도구가 PC마다 만드는 파일 (커밋하지 않음)
+version.json
+native-host/com.melon.ticket.updater.json
+
+# 원본 백업
+.backup/
+
+# 설치.bat 으로 깐 폴더 표시 (PC마다 생김)
+.setup-install
